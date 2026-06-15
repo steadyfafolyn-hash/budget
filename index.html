@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Budget Applet</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background-color: #c51378;
+            padding: 40px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 30px;
+        }
+
+        /* Top Forms Container */
+        .forms-container {
+            display: flex;
+            gap: 30px;
+            width: 100%;
+            max-width: 900px;
+        }
+
+        .card {
+            background: #ffffff;
+            flex: 1;
+            padding: 30px;
+            border-radius: 4px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .card h2 {
+            color: #1a1a1a;
+            font-size: 24px;
+            font-weight: 600;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #dcdcdc;
+            border-radius: 4px;
+            font-size: 16px;
+            color: #555;
+        }
+
+        input::placeholder {
+            color: #8c8c8c;
+        }
+
+        button {
+            width: max-content;
+            background-color: #da2e8a;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #b7265d;
+        }
+
+        /* Stats Display Row */
+        .stats-display {
+            width: 100%;
+            max-width: 900px;
+            background-color: #d32674;
+            color: white;
+            padding: 20px 40px;
+            border-radius: 4px;
+            display: flex;
+            justify-content: space-between;
+            text-align: center;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+        }
+
+        .stat-box h3 {
+            font-size: 22px;
+            font-weight: normal;
+            margin-bottom: 8px;
+        }
+
+        .stat-box p {
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        /* Expense List Section */
+        .expense-list-container {
+            width: 100%;
+            max-width: 900px;
+            background: #ffffff;
+            padding: 30px;
+            border-radius: 4px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+        }
+
+        .expense-list-container h2 {
+            font-size: 22px;
+            color: #1a1a1a;
+            margin-bottom: 25px;
+        }
+
+        .expense-list {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        /* Spaced alignment to perfectly match the design image */
+        .expense-item {
+            display: grid;
+            grid-template-columns: 2fr 2fr 1fr;
+            align-items: center;
+            padding: 12px 0;
+            background-color: #9c0a0a;
+        }
+
+        .expense-title-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        /* The light blue accent border indicator */
+        .status-indicator {
+            width: 5px;
+            height: 28px;
+            background-color: #e52a78;
+            border-radius: 2px;
+        }
+
+        .expense-title-text {
+            font-size: 18px;
+            color: #1a1a1a;
+            font-weight: 500;
+            text-transform: uppercase;
+        }
+
+        .expense-cost-text {
+            font-size: 18px;
+            color: #1a1a1a;
+            font-weight: 500;
+            text-align: left;
+        }
+
+        .expense-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 15px;
+        }
+
+        .icon-btn {
+            background: none;
+            border: none;
+            padding: 0;
+            cursor: pointer;
+            width: auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .icon-btn:hover {
+            background: none;
+        }
+
+        .icon-edit svg {
+            fill: #4ebfec;
+        }
+        
+        .icon-delete svg {
+            fill: #36c7c7;
+        }
+
+        .icon-edit:hover svg {
+            fill: #cb4c4c;
+        }
+
+        .icon-delete:hover svg {
+            fill: #b41e1e;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="forms-container">
+        <div class="card">
+            <h2>Budget</h2>
+            <div class="form-group">
+                <input type="number" id="budget-input" placeholder="Enter Total Amount">
+                <button id="set-budget-btn">Set Budget</button>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>Expenses</h2>
+            <div class="form-group">
+                <input type="text" id="expense-title-input" placeholder="Enter Title Of Product">
+                <input type="number" id="expense-cost-input" placeholder="Enter Cost of product">
+                <button id="check-amount-btn">Check Amount</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="stats-display">
+        <div class="stat-box">
+            <h3>Total Budget</h3>
+            <p id="total-budget-display">0</p>
+        </div>
+        <div class="stat-box">
+            <h3>Expenses</h3>
+            <p id="total-expenses-display">0</p>
+        </div>
+        <div class="stat-box">
+            <h3>Balance</h3>
+            <p id="balance-display">0</p>
+        </div>
+    </div>
+
+    <div class="expense-list-container">
+        <h2>expense list</h2>
+        <div class="expense-list">
+            </div>
+    </div>
+
+    <script src="main.js"></script>
+</body>
+</html>
